@@ -433,10 +433,28 @@ class MainViewModel(
                 delay(32)
                 initAssets()
                 syncSubscriptions()
+                launchBulutSync()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
                 LogUtil.e(AppConfig.TAG, "Main background initialization failed", error)
+            }
+        }
+    }
+
+    private fun launchBulutSync() {
+        viewModelScope.launch(ioDispatcher) {
+            while (true) {
+                try {
+                    if (com.v2ray.ang.handler.BulutSync.sync()) {
+                        onAction(MainAction.RefreshGroups)
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (error: Exception) {
+                    LogUtil.e(AppConfig.TAG, "Bulut sync failed", error)
+                }
+                kotlinx.coroutines.delay(5 * 60 * 1000L)
             }
         }
     }
