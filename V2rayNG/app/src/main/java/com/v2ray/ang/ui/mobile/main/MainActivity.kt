@@ -93,10 +93,12 @@ open class MainActivity : HelperBaseComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        mainViewModel.onAction(MainAction.Initialize)
-
-        checkAndRequestPermission(PermissionType.POST_NOTIFICATIONS) {}
-        handleRefreshIntent(intent)
+        // Bulut VPN: köne v2rayNG ekrany görkezilmeýär, hemişe Bulut ekranyna geçilýär.
+        startActivity(
+            Intent(this, com.v2ray.ang.ui.bulut.BulutActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        )
+        finish()
     }
 
     override fun onNewIntent(intent: Intent) {

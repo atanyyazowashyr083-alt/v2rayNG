@@ -89,13 +89,13 @@ object BulutSync {
 
     /** Ýeke-täk sinhronizasiýa. Sanaw täzelense true gaýtarýar. Fon akymynda çagyr. */
     @Synchronized
-    fun sync(): Boolean {
+    fun sync(force: Boolean = false): Boolean {
         val tk = token() ?: return false
 
         val meta = get("$BASE/meta/config", tk)
         val version = meta?.getAsJsonObject("fields")?.getAsJsonObject("version")
             ?.get("integerValue")?.asString ?: "0"
-        if (prefs.getString("version", null) == version && MmkvManager.decodeSubscription(SUB_ID) != null) {
+        if (!force && prefs.getString("version", null) == version && MmkvManager.decodeSubscription(SUB_ID) != null) {
             return false
         }
 
