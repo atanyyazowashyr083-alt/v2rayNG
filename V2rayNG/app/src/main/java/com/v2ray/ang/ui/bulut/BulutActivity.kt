@@ -81,6 +81,7 @@ class BulutActivity : AppCompatActivity() {
             loadUrl("file:///android_asset/bulut/index.html")
         }
         setContentView(web)
+        Thread { SettingsManager.initAssets(applicationContext, assets) }.start()
         ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
@@ -133,6 +134,8 @@ class BulutActivity : AppCompatActivity() {
     }
 
     private fun startCore() {
+        // geosite.dat / geoip.dat faýllaryny programmanyň bukjasyna göçürýär (diňe ilkinji gezek)
+        SettingsManager.initAssets(applicationContext, assets)
         LauncherManager.startService(this)
     }
 
